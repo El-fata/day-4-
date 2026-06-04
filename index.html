@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>رسالة إلى دكتورتي ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#ff9ecf,#ffb6d9,#ffd6ea);
+
+height:100vh;
+
+overflow:hidden;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+color:white;
+}
+
+.screen{
+
+display:none;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+padding:25px;
+
+width:100%;
+height:100%;
+}
+
+.active{
+display:flex;
+}
+
+h1{
+
+font-size:3rem;
+
+margin-bottom:20px;
+
+text-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+p{
+
+font-size:1.3rem;
+
+max-width:800px;
+
+line-height:2;
+}
+
+.btn{
+
+margin-top:25px;
+
+padding:15px 35px;
+
+border:none;
+
+border-radius:20px;
+
+background:white;
+
+color:#ff4f9a;
+
+font-size:1.2rem;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.3s;
+}
+
+.btn:hover{
+
+transform:scale(1.08);
+}
+
+.card{
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(10px);
+
+padding:40px;
+
+border-radius:30px;
+
+box-shadow:0 0 30px rgba(0,0,0,.15);
+}
+
+.letter{
+
+background:white;
+
+color:#ff4f9a;
+
+padding:30px;
+
+border-radius:25px;
+
+max-width:900px;
+
+max-height:70vh;
+
+overflow:auto;
+
+line-height:2.2;
+
+font-size:1.2rem;
+
+text-align:right;
+}
+
+.heart{
+
+position:absolute;
+
+font-size:25px;
+
+animation:float 8s linear infinite;
+
+opacity:.8;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(100vh);
+}
+
+100%{
+transform:translateY(-120vh);
+}
+}
+
+.final{
+
+font-size:4rem;
+
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- شاشة البداية -->
+
+<div class="screen active" id="screen1">
+
+<div class="card">
+
+<h1>
+ازي حضرتك يا دكتورة؟ 😌❤️
+</h1>
+
+<p>
+
+ان شاء الله تكوني نمتي كويس علشان تزاكري 🩷.
+<br>
+
+يارب سهلها عليها علشان نتخطب 😂❤️❤️
+
+</p>
+
+<button class="btn"
+onclick="goToScreen('screen2')">
+
+استمرار ❤️
+
+</button>
+
+</div>
+
+</div>
+
+<!-- شاشة الرسالة -->
+
+<div class="screen" id="screen2">
+
+<div class="card">
+
+<h1>
+
+رسالة اليوم الخامس 🫡❤️
+
+</h1>
+
+<button class="btn"
+onclick="showLetter()">
+
+عايزك اقولك كلمتين في زوري 😌😂 🌚❤️
+
+</button>
+
+</div>
+
+</div>
+
+<!-- الرسالة -->
+
+<div class="screen" id="screen3">
+
+<div class="letter"
+id="letterBox">
+
+</div>
+
+<button class="btn"
+id="finishBtn"
+style="display:none;"
+onclick="goToScreen('screen4')">
+
+علفكرة انت مبعتيش بوسة امبارح بس ماشي مشغولة 😌❤️
+
+</button>
+
+</div>
+
+<!-- النهاية -->
+
+<div class="screen" id="screen4">
+
+<h1 class="final">
+بحبك يا دكتورتي 🩷
+</h1>
+
+<p>
+ربنا ييسر امورك النهارده وتزاكري اكبر قدر ممكن 🩷 ❤️
+</p>
+
+</div>
+
+<script>
+
+//////////////////////////////////////////////////
+// قلوب طايرة
+//////////////////////////////////////////////////
+
+for(let i=0;i<40;i++){
+
+let heart=document.createElement('div');
+
+heart.classList.add('heart');
+
+heart.innerHTML='🩷';
+
+heart.style.left=Math.random()*100+'%';
+
+heart.style.animationDuration=
+(Math.random()*5+5)+'s';
+
+document.body.appendChild(heart);
+}
+
+//////////////////////////////////////////////////
+
+function goToScreen(id){
+
+document.querySelectorAll('.screen')
+.forEach(screen=>{
+
+screen.classList.remove('active');
+
+});
+
+document.getElementById(id)
+.classList.add('active');
+}
+
+//////////////////////////////////////////////////
+
+const message=`
+
+صباح الخير يا دكتورتي الجميلة ❤️☀️
+
+أتمنى تكوني نمتي كويس شوية النهارده.
+
+وقبل ما تمسكي المذاكرة وتدخلي في دوامة اليوم الطويلة دا عايزك تقرأي الرسالة دي بهدوء 😌❤️
+
+أول حاجة...امبارح وأنا بكلم مامتك شوية...
+
+والله حسيت قد إيه هي فخورة بيكي ❤️
+
+وطريقتها وهي بتتكلم عنك كانت كفيلة إنها تخليني أبتسم.
+
+حسيت قد إيه هي شايفة تعبك.
+
+وشايفة مجهودك.
+
+وشايفة إنك فعلًا بتحاولي تعملي اللي عليكي مهما كان الضغط والتوتر.
+
+وساعتها افتكرت إن ساعات الواحد وهو في وسط المذاكرة والامتحانات بينسى يشوف نفسه بعين الناس اللي بتحبه.
+
+فحبيت أفكرك...
+
+إن فيه ناس كتير اوووي بتحبك بيكي فعلًا ❤️
+
+وأولهم مامتك.
+
+والحقيقة...
+
+وأنا بسمعها وهي بتتكلم عنك حسيت قد إيه عندها ثقة فيكي وقد إيه نفسها تشوفك مبسوطة ومرتاحه.
+
+فمتقسيش على نفسك زيادة عن اللزوم يا شوشو ❤️
+
+وعارف كمان إن كل ما الامتحان يقرب، الواحد بيحس إن الوقت بيجري أسرع من اللازم 🙂
+
+بس عايز أقولك حاجة مهمة...
+
+متبصيش للي فاضل كله مرة واحدة.
+
+بصي للساعة اللي في إيدك دلوقتي.
+
+والصفحة اللي قدامك دلوقتي.
+
+والجزئية اللي بتذاكريها دلوقتي.
+
+بس.
+
+لأن خطوة صغيرة النهارده أحسن من قلق كتير على بكرة ❤️
+
+وعلى فكرة...
+
+أنا شايف تعبك.
+
+وشايف إنك بقالك أيام بتحاولي وتكملي رغم الإرهاق.
+
+فلو حسيتي إنك تعبانة شوية النهارده، متزعليش من نفسك.
+
+انتي بشر ياروحي مش آلة 🏃‍♂️
+
+ومش مطلوب منك تبقي كاملة.
+
+المطلوب منك بس تعملي اللي تقدري عليه.
+
+والباقي سيبيه على ربنا ❤️
+
+وقبل ما تكملي مذاكرة قولي:
+
+"رب اشرح لي صدري ويسر لي أمري."
+
+وقولي:
+
+"رب زدني علمًا."
+
+وقولي:
+
+"اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الصعب إذا شئت سهلاً."
+
+وخلي قلبك مطمن.
+
+لأن ربنا شايف كل دقيقة تعبتيها.
+
+وشايف كل مرة قومتي فيها تكملي رغم إنك كنتي عايزة ترتاحي.
+
+وربنا كريم ❤️
+اهم حاجة متنسيش صلاتك ودعواتك 🩷
+
+وعايزك تعرفي حاجة...
+
+أنا مش قاعد مستني أشوف نتيجة امتحان.
+
+أنا مستني أشوف البنت اللي بحبها مرتاحة ومبسوطة وفخورة بنفسها.
+
+وده عندي أهم من أي حاجة ❤️
+
+يلا يا شوشو...
+
+ابدئي يومك كده بهدوء.
+
+وخلي عندك يقين إن ربنا مش هيضيع تعبك أبدًا.
+
+وفي واحد هنا أول ما صحي فكر فيكي ودعالك إن ربنا يوفقك ويشرح صدرك ويجبر بخاطرك ويحققلك اللي نفسك فيه ❤️
+
+أتمنى يكون يوم جميل عليكي يا دكتورة...`;
+
+//////////////////////////////////////////////////
+
+function showLetter(){
+
+goToScreen('screen3');
+
+const box=
+document.getElementById('letterBox');
+
+let i=0;
+
+const typing=setInterval(()=>{
+
+box.innerHTML+=message.charAt(i);
+
+i++;
+
+if(i>=message.length){
+
+clearInterval(typing);
+
+document
+.getElementById('finishBtn')
+.style.display='inline-block';
+
+}
+
+},35);
+
+}
+
+</script>
+
+</body>
+
+</html>
